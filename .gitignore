@@ -1,0 +1,22 @@
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Dependencies & build output
+node_modules/
+dist/
+coverage/
+
+# Conformance run artifacts (keep secrets/exports out of git)
+conformance-results/
+results/
+batch_state.json
+*.files.json
+
+# OS / Editor / Logs
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
