@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EU DPP &amp; OEKO-TEX Compliance Oracle — ThreadMesh</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='5' fill='%237F1D1D'/%3E%3C/svg%3E">
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f3f6f8;color:#0b2e3b;line-height:1.5}
+    header{background:#7f1d1d;color:#f4f8fa;padding:1rem 1.25rem}
+    main{max-width:780px;margin:1.5rem auto;padding:0 1.25rem}
+    .card{background:#fff;border:1px solid #d0dae2;border-radius:6px;padding:1rem;margin-bottom:1rem}
+    code{font-family:ui-monospace,Menlo,monospace;font-size:.82rem}
+    form{display:flex;gap:.5rem;margin-top:.65rem}
+    textarea{flex:1;padding:.5rem;border:1px solid #9cb0be;border-radius:6px;font:inherit}
+    button{padding:.5rem .9rem;background:#7f1d1d;color:#fff;border:0;border-radius:6px;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:1.2rem;">EU DPP &amp; OEKO-TEX Compliance Oracle</h1>
+    <p style="margin:.2rem 0 0;font-size:.82rem;opacity:.88;">Stateless Public Open Agentic Web Rule Peer · Stores Zero RFQ Data</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1rem;">6 Mandatory EU Digital Product Passport Fields</h2>
+      <p><code>sku</code>, <code>originCountry</code>, <code>fiberComposition</code>, <code>tier1FactoryId</code>, <code>tier2MillId</code>, <code>careAndDisposalGuide</code></p>
+      <p style="font-size:.84rem;color:#45616e;">Callable by any OAW origin via <code>./agent-manifest.json</code> and <code>./data/public-profile.json</code>.</p>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1rem;">Ask Compliance Oracle</h2>
+      <div id="reply" style="font-size:.88rem;min-height:2.2rem;padding:.5rem;background:#f9fbfc;border:1px solid #d0dae2;border-radius:6px;">Ready to list EU DPP fields or deterministic compliance rules.</div>
+      <form id="f">
+        <textarea id="q" data-agent-check="input" rows="2" placeholder="Ask about EU DPP fields or OEKO-TEX expiry..."></textarea>
+        <button data-agent-check="send" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <script type="module">
+    const out = document.getElementById("reply");
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      out.textContent = "Mandatory EU DPP fields: sku, originCountry, fiberComposition, tier1FactoryId, tier2MillId, careAndDisposalGuide. Expired OEKO-TEX, non-active ETP, or failed safety audit always return BLOCKED (fail-closed).";
+    });
+  </script>
+</body>
+</html>

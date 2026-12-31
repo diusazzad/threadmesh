@@ -1,0 +1,11 @@
+{
+  "verdict": "STATELESS_PUBLIC_ORACLE",
+  "rule_citations": [
+    "EU Digital Product Passport (ESPR Textile Framework)",
+    "OEKO-TEX Standard 100",
+    "Bangladesh Labor Act / Factory Safety Audit"
+  ],
+  "missing_dpp_fields": [],
+  "blocking_issues": [],
+  "remediation_steps": []
+}

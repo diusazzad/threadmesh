@@ -61,15 +61,15 @@
     "imports": [
       {
         "slot": "factory",
-        "url": "https://threadmesh-factory.pages.dev/threadmesh_factory.network.json"
+        "url": "https://threadmesh-factory.pages.dev/threadmesh_factory"
       },
       {
         "slot": "mill",
-        "url": "https://threadmesh-mill.vercel.app/threadmesh_mill.network.json"
+        "url": "https://threadmesh-mill.vercel.app/threadmesh_mill"
       },
       {
         "slot": "compliance",
-        "url": "https://threadmesh-compliance.pages.dev/threadmesh_compliance.network.json"
+        "url": "https://threadmesh-compliance.pages.dev/threadmesh_compliance"
       }
     ],
     "link_updates": {

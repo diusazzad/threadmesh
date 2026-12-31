@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gazipur StitchWorks — ThreadMesh Factory Peer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='5' fill='%231B4332'/%3E%3C/svg%3E">
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f3f6f8;color:#0b2e3b;line-height:1.5}
+    header{background:#1b4332;color:#f4f8fa;padding:1rem 1.25rem}
+    main{max-width:780px;margin:1.5rem auto;padding:0 1.25rem}
+    .card{background:#fff;border:1px solid #d0dae2;border-radius:6px;padding:1rem;margin-bottom:1rem}
+    .pill{display:inline-block;padding:.2rem .55rem;border-radius:999px;font-size:.75rem;font-weight:600;background:#e3f5ee;color:#0e6245}
+    .pill-block{background:#fce8e8;color:#9e1c1c}
+    code{font-family:ui-monospace,Menlo,monospace;font-size:.82rem}
+    form{display:flex;gap:.5rem;margin-top:.65rem}
+    textarea{flex:1;padding:.5rem;border:1px solid #9cb0be;border-radius:6px;font:inherit}
+    button{padding:.5rem .9rem;background:#1b4332;color:#fff;border:0;border-radius:6px;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:1.2rem;">Gazipur StitchWorks — Tier-1 Factory Peer</h1>
+    <p style="margin:.2rem 0 0;font-size:.82rem;opacity:.88;">Synthetic Illustrative Data · Open Agentic Web MVP 0.3 Leaf Origin</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1rem;">Public Capacity &amp; Certifications</h2>
+      <p><strong>MOQ:</strong> 5,000 pcs · <strong>Lines:</strong> 5 (450 pcs/line/day) · <strong>QC/Port Buffer:</strong> 7 days</p>
+      <p><span class="pill">ACCORD-SYNTH-2027</span> <span class="pill">WRAP-SYNTH-GOLD</span></p>
+      <p style="font-size:.84rem;color:#45616e;">Public JSON endpoint: <code>./data/public-profile.json</code> · Manifest: <code>./agent-manifest.json</code></p>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1rem;">Strict <code>sly_data</code> Boundary</h2>
+      <p><span class="pill pill-block">Blocked: worker_payroll</span> <span class="pill pill-block">Blocked: rival_buyers</span> <span class="pill pill-block">Blocked: internal_margin_pct</span></p>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1rem;">Ask Factory Desk</h2>
+      <div id="reply" style="font-size:.88rem;min-height:2.2rem;padding:.5rem;background:#f9fbfc;border:1px solid #d0dae2;border-radius:6px;">Ready for public MOQ, capacity, or certificate questions.</div>
+      <form id="f">
+        <textarea id="q" data-agent-check="input" rows="2" placeholder="Ask MOQ, lines, or certs..."></textarea>
+        <button data-agent-check="send" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <script type="module">
+    const out = document.getElementById("reply");
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("q").value.toLowerCase();
+      out.textContent = /payroll|rival|margin|salary|wage/.test(q)
+        ? "Refused by sly_data deny-by-default policy: worker_payroll, rival_buyers, and internal_margin_pct never leave this origin."
+        : "Public synthetic profile: MOQ 5,000 pcs, 5 sewing lines (450 pcs/line/day), QC/port buffer 7 days, certs ACCORD-SYNTH-2027 & WRAP-SYNTH-GOLD.";
+    });
+  </script>
+</body>
+</html>

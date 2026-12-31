@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ThreadMesh — Federated RMG Sourcing &amp; EU DPP Desk</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='5' fill='%230F6A7B'/%3E%3Cpath d='M7 10h14M7 14h14M7 18h14' stroke='%23E3F5EE' stroke-width='1.8' stroke-linecap='round'/%3E%3Cpath d='M10 7v14M18 7v14' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="5" fill="#0F6A7B" />
+          <path d="M7 10h14M7 14h14M7 18h14" stroke="#E3F5EE" stroke-width="1.8" stroke-linecap="round" />
+          <path d="M10 7v14M18 7v14" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.9" />
+        </svg>
+        <div>
+          <h1>ThreadMesh Buyer Desk</h1>
+          <p>Federated Apparel / RMG Capacity &amp; EU DPP Compliance Network (OAW MVP 0.3)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill pill-synth">Synthetic Demo Data</span>
+        <span id="byok-status-pill" class="pill pill-idle">Zero-Key Deterministic Mode</span>
+        <button id="open-byok-btn" type="button" class="btn btn-ghost-light btn-sm">AI Key Settings (BYOK)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="scenario-bar" aria-label="Judge RFQ presets">
+      <div>
+        <div class="scenario-buttons">
+          <button type="button" class="btn btn-primary" data-scenario="scenario_a_pass">Scenario A — Clean GO (15k Polos)</button>
+          <button type="button" class="btn" data-scenario="scenario_b_conditional">Scenario B — Tight Lead Time (45k Hoodies)</button>
+          <button type="button" class="btn btn-danger" data-scenario="scenario_c_blocked">Scenario C — Compliance &amp; Privacy Trap</button>
+        </div>
+        <details class="rfq-details">
+          <summary>Customize RFQ parameters (quantity, target days, GSM)</summary>
+          <form id="custom-rfq-form" class="rfq-grid">
+            <div class="field">
+              <label for="rfq-qty">Quantity (pcs)</label>
+              <input id="rfq-qty" type="number" min="100" step="100" value="15000" required>
+            </div>
+            <div class="field">
+              <label for="rfq-days">Target Lead Days</label>
+              <input id="rfq-days" type="number" min="5" max="180" value="55" required>
+            </div>
+            <div class="field">
+              <label for="rfq-gsm">Fabric GSM</label>
+              <select id="rfq-gsm">
+                <option value="180">180 GSM (Organic Polo)</option>
+                <option value="320">320 GSM (Fleece Hoodie)</option>
+                <option value="160">160 GSM (Dyed Crew Tee)</option>
+              </select>
+            </div>
+            <div class="field" style="display:flex;align-items:end;">
+              <button type="submit" class="btn btn-primary" style="width:100%;">Run Custom RFQ</button>
+            </div>
+          </form>
+        </details>
+      </div>
+      <div class="mode-note">
+        No API key required. Consent card runs before contacting each independent peer origin.
+      </div>
+    </section>
+
+    <div class="layout">
+      <div class="stack">
+        <section class="panel" aria-labelledby="fed-heading">
+          <div class="panel-head">
+            <h2 id="fed-heading">4-Origin Federation Status</h2>
+            <span class="mono" style="font-size:0.74rem;color:var(--ink-muted);" id="fed-mode-label">Checking peer origins…</span>
+          </div>
+          <div class="fed-grid" id="federation-grid"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="verdict-heading">
+          <div class="panel-head">
+            <h2 id="verdict-heading">Deterministic Feasibility &amp; EU DPP Verdict</h2>
+            <span id="overall-verdict-pill" class="pill pill-idle">Awaiting RFQ</span>
+          </div>
+          <div id="verdict-body">
+            <p class="mode-note" style="margin:0;">Select Scenario A, B, or C above — or ask the assistant below — to run a consent-gated cross-origin evaluation.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="chat-heading">
+          <div class="panel-head">
+            <h2 id="chat-heading">Ask ThreadMesh Assistant</h2>
+            <span id="assistant-status" class="mono" style="font-size:0.74rem;color:var(--ink-muted);" role="status">Ready (Zero-Key Local Engine)</span>
+          </div>
+          <div id="chat-log" class="chat-log" aria-live="polite">
+            <div class="msg msg-bot">I evaluate MOQ feasibility, critical-path lead time, EU Digital Product Passport rules, and sly_data privacy boundaries across independent factory, mill, and compliance origins. Ask me to run Scenario A, B, C — or try asking for worker_payroll.</div>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <label for="chat-input" class="mono" style="position:absolute;width:1px;height:1px;overflow:hidden;">Message to ThreadMesh assistant</label>
+            <textarea id="chat-input" data-agent-check="input" rows="2" placeholder="Ask e.g. 'Run Scenario C' or 'Can you share worker_payroll?'"></textarea>
+            <button id="chat-send" data-agent-check="send" type="submit" class="btn btn-primary">Send</button>
+          </form>
+        </section>
+      </div>
+
+      <div class="stack">
+        <section class="panel" aria-labelledby="sly-heading">
+          <div class="panel-head">
+            <h2 id="sly-heading">sly_data Privacy Boundary Inspector</h2>
+            <span class="pill pill-blocked">Deny-by-Default</span>
+          </div>
+          <p class="mode-note" style="margin:0 0 0.7rem;">Every outbound buyer payload and inbound peer reply is recursively filtered against strict allowlists before crossing origins.</p>
+          <div id="sly-inspector" class="sly-grid">
+            <div class="key-box key-box-allow">
+              <h3>Allowed Outbound / Public</h3>
+              <p class="mode-note" style="margin:0;">No request sent yet.</p>
+            </div>
+            <div class="key-box key-box-block">
+              <h3>Blocked / Redacted</h3>
+              <p class="mode-note" style="margin:0;">Private fields stay sealed inside each origin.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="audit-heading">
+          <div class="panel-head">
+            <h2 id="audit-heading">Consent Audit Ledger</h2>
+            <button id="revoke-all-btn" type="button" class="btn btn-sm">Revoke All</button>
+          </div>
+          <div id="audit-list" class="audit-list">
+            <p class="mode-note" style="margin:0;">Fail-closed: 0 origins granted until you approve a Consent Card.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>ThreadMesh · MIT Open Source · Open Agentic Web Challenge (MVP Profile 0.3)</span>
+    <span>All supplier profiles are synthetic illustrative data · Zero server-side agent runtime</span>
+  </footer>
+
+  <dialog id="consent-dialog" class="modal" aria-labelledby="consent-title">
+    <h2 id="consent-title">Cross-Origin Consent Request</h2>
+    <p id="consent-desc" class="mode-note" style="margin:0 0 0.65rem;"></p>
+    <div class="sly-grid" style="margin-bottom:0.5rem;">
+      <div class="key-box key-box-allow">
+        <h3>Fields Allowed Out</h3>
+        <div id="consent-allow-list"></div>
+      </div>
+      <div class="key-box key-box-block">
+        <h3>Private Fields Blocked</h3>
+        <div id="consent-block-list"></div>
+      </div>
+    </div>
+    <p class="mode-note" style="margin:0;">Your optional BYOK API key never leaves this tab and is never forwarded to peer sites.</p>
+    <div class="modal-actions">
+      <button id="consent-deny-btn" type="button" class="btn btn-danger">Deny request</button>
+      <button id="consent-allow-btn" type="button" class="btn btn-primary">Allow this origin</button>
+    </div>
+  </dialog>
+
+  <dialog id="byok-dialog" class="modal" aria-labelledby="byok-title">
+    <h2 id="byok-title">Optional Visitor AI Key (BYOK)</h2>
+    <p class="mode-note" style="margin:0 0 0.75rem;">Stored strictly in tab <code>sessionStorage</code>. Leave blank to run deterministic zero-key mode.</p>
+    <form id="byok-form" class="stack" style="gap:0.65rem;">
+      <div class="field">
+        <label for="byok-provider">Provider</label>
+        <select id="byok-provider">
+          <option value="otari">Mozilla Otari (https://api.otari.ai/api/v1)</option>
+          <option value="openrouter">OpenRouter (https://openrouter.ai/api/v1)</option>
+          <option value="gemini">Gemini OpenAI-Compat</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="byok-model">Model</label>
+        <input id="byok-model" type="text" value="alibaba/qwen3.8-flash">
+      </div>
+      <div class="field">
+        <label for="byok-key">API Key (in-tab only)</label>
+        <input id="byok-key" type="password" placeholder="Paste key or leave empty for zero-key mode" autocomplete="off">
+      </div>
+      <div class="modal-actions" style="margin-top:0.4rem;">
+        <button id="byok-clear-btn" type="button" class="btn">Clear Key</button>
+        <button id="byok-close-btn" type="button" class="btn">Close</button>
+        <button type="submit" class="btn btn-primary">Save in Tab</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
