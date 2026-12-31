@@ -1,0 +1,30 @@
+name: ThreadMesh CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run unit & manifest schema tests
+        run: npm test
+      - name: Stage 4 self-contained static origins
+        run: npm run stage
+      - name: Verify staged artifacts exist
+        run: |
+          for site in buyer-desk factory-peer mill-peer compliance-oracle; do
+            test -f "dist/$site/agent-manifest.json"
+            test -f "dist/$site/index.html"
+            test -f "dist/$site/_headers"
+            test -f "dist/$site/vercel.json"
+            test -d "dist/$site/shared"
+            test -d "dist/$site/runtime"
+          done
