@@ -1,0 +1,21 @@
+{
+    "protocol":  "nsdeploy-link/v1",
+    "exports":  [
+                    {
+                        "network":  "threadmesh_compliance",
+                        "front_man":  "compliance_oracle",
+                        "aliases":  [
+                                        "threadmesh_compliance",
+                                        "compliance_oracle",
+                                        "eu_dpp_oracle"
+                                    ],
+                        "url":  "threadmesh_compliance"
+                    }
+                ],
+    "imports":  [
+
+                ],
+    "link_updates":  {
+                         "mode":  "browser-local"
+                     }
+}

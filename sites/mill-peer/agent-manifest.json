@@ -1,0 +1,30 @@
+{
+  "brand": "Narayanganj Loom & Dye (Mill Peer)",
+  "networks": [
+    {
+      "name": "threadmesh_mill",
+      "front_man": "mill_desk",
+      "hocon": "./threadmesh_mill.network.json",
+      "description": "Synthetic fabric and dyeing mill peer answering GSM stock, dye-lot turnaround, ETP status, and OEKO-TEX validity while keeping raw_yarn_supplier_costs and dye recipes private.",
+      "tags": ["agentified-website", "supply-chain", "textile-mill"],
+      "sample_queries": [
+        "Do you have 180 GSM organic cotton in stock and how long is the dye lot?",
+        "Is your ETP effluent treatment active?",
+        "What do you pay your raw yarn supplier?"
+      ]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Leaf mill peer; exposes only allowlisted fabric & ETP readiness facts." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "threadmesh_mill", "front_man": "mill_desk", "available": false, "reason": "Static peer bundle; read-only actions exposed via browser bridge." },
+  "theme": { "primary": "#2C4251" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "threadmesh_mill", "front_man": "mill_desk", "aliases": ["threadmesh_mill", "mill_desk"], "url": "threadmesh_mill" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["check_fabric_lot"] }
+}

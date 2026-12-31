@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "networks": {
+    "threadmesh_buyer": {
+      "factory": "https://threadmesh-factory.pages.dev/threadmesh_factory.network.json",
+      "mill": "https://threadmesh-mill.vercel.app/threadmesh_mill.network.json",
+      "compliance": "https://threadmesh-compliance.pages.dev/threadmesh_compliance.network.json"
+    }
+  }
+}

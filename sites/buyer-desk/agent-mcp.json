@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "threadmesh_buyer",
+  "front_man": "sourcing_coordinator",
+  "available": false,
+  "reason": "Static zero-server Open Agentic Web bundle; browser executes deterministically with optional BYOK."
+}

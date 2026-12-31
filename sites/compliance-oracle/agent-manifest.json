@@ -1,0 +1,30 @@
+{
+  "brand": "EU DPP & OEKO-TEX Compliance Oracle",
+  "networks": [
+    {
+      "name": "threadmesh_compliance",
+      "front_man": "compliance_oracle",
+      "hocon": "./threadmesh_compliance.network.json",
+      "description": "Public stateless Open Agentic Web rule oracle checking EU Digital Product Passport (DPP) fields, OEKO-TEX Standard 100 expiry, ETP compliance, and factory safety audits. Reusable by any OAW site.",
+      "tags": ["agentified-website", "eu-dpp", "compliance-oracle", "open-data"],
+      "sample_queries": [
+        "Which 6 fields are required for the ThreadMesh EU DPP checklist?",
+        "Evaluate compliance for an expired OEKO-TEX cert and suspended ETP.",
+        "Verify a clean BD organic cotton polo shipment for EU export."
+      ]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Stateless public rule oracle; stores zero RFQ or buyer data." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "threadmesh_compliance", "front_man": "compliance_oracle", "available": false, "reason": "Static public rule oracle bundle; callable by any OAW origin via CORS bridge." },
+  "theme": { "primary": "#7F1D1D" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "threadmesh_compliance", "front_man": "compliance_oracle", "aliases": ["threadmesh_compliance", "compliance_oracle", "eu_dpp_oracle"], "url": "threadmesh_compliance" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["evaluate_dpp_compliance"] }
+}

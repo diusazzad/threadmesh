@@ -1,0 +1,7 @@
+{
+    "protocol":  "nsdeploy-agent-mcp/v1",
+    "network":  "threadmesh_factory",
+    "front_man":  "factory_desk",
+    "available":  false,
+    "reason":  "Static zero-server Open Agentic Web peer bundle; read-only actions exposed via browser bridge."
+}

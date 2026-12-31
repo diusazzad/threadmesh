@@ -1,0 +1,7 @@
+{
+    "protocol":  "nsdeploy-agent-mcp/v1",
+    "network":  "threadmesh_compliance",
+    "front_man":  "compliance_oracle",
+    "available":  false,
+    "reason":  "Static zero-server Open Agentic Web peer bundle; read-only actions exposed via browser bridge."
+}
