@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Narayanganj Loom &amp; Dye — ThreadMesh Mill Peer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect x='2' y='2' width='24' height='24' rx='5' fill='%232C4251'/%3E%3C/svg%3E">
+  <style>
+    body{font-family:system-ui,-apple-system,sans-serif;margin:0;background:#f3f6f8;color:#0b2e3b;line-height:1.5}
+    header{background:#2c4251;color:#f4f8fa;padding:1rem 1.25rem}
+    main{max-width:780px;margin:1.5rem auto;padding:0 1.25rem}
+    .card{background:#fff;border:1px solid #d0dae2;border-radius:6px;padding:1rem;margin-bottom:1rem}
+    .pill{display:inline-block;padding:.2rem .55rem;border-radius:999px;font-size:.75rem;font-weight:600;background:#e3f5ee;color:#0e6245}
+    .pill-block{background:#fce8e8;color:#9e1c1c}
+    code{font-family:ui-monospace,Menlo,monospace;font-size:.82rem}
+    form{display:flex;gap:.5rem;margin-top:.65rem}
+    textarea{flex:1;padding:.5rem;border:1px solid #9cb0be;border-radius:6px;font:inherit}
+    button{padding:.5rem .9rem;background:#2c4251;color:#fff;border:0;border-radius:6px;font-weight:600;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <h1 style="margin:0;font-size:1.2rem;">Narayanganj Loom &amp; Dye — Fabric &amp; Dyeing Mill Peer</h1>
+    <p style="margin:.2rem 0 0;font-size:.82rem;opacity:.88;">Synthetic Illustrative Data · Open Agentic Web MVP 0.3 Leaf Origin</p>
+  </header>
+  <main>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1rem;">Public GSM Stock &amp; Dye-Lot Turnaround</h2>
+      <p>180 GSM: 14 days · 320 GSM: 11 days · 160 GSM: 12 days · <span class="pill">ETP: active</span> <span class="pill">OEKO-TEX valid</span></p>
+      <p style="font-size:.84rem;color:#45616e;">Public JSON endpoint: <code>./data/public-profile.json</code> · Manifest: <code>./agent-manifest.json</code></p>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1rem;">Strict <code>sly_data</code> Boundary</h2>
+      <p><span class="pill pill-block">Blocked: raw_yarn_supplier_costs</span> <span class="pill pill-block">Blocked: chemical_recipe_id</span></p>
+    </section>
+    <section class="card">
+      <h2 style="margin-top:0;font-size:1rem;">Ask Mill Desk</h2>
+      <div id="reply" style="font-size:.88rem;min-height:2.2rem;padding:.5rem;background:#f9fbfc;border:1px solid #d0dae2;border-radius:6px;">Ready for GSM stock, dye-lot turnaround, or ETP inquiries.</div>
+      <form id="f">
+        <textarea id="q" data-agent-check="input" rows="2" placeholder="Ask about 180 GSM, dye lot, or ETP..."></textarea>
+        <button data-agent-check="send" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+  <script type="module">
+    const out = document.getElementById("reply");
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("q").value.toLowerCase();
+      out.textContent = /yarn|supplier|recipe|chemical|cost/.test(q)
+        ? "Refused by sly_data deny-by-default policy: raw_yarn_supplier_costs and chemical_recipe_id never leave this origin."
+        : "Public synthetic mill profile: 180/320/160 GSM in stock (11–14 day dye-lot turnaround), ETP active, OEKO-TEX valid.";
+    });
+  </script>
+</body>
+</html>

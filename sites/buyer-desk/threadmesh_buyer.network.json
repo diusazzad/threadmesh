@@ -16,9 +16,9 @@
     "version": 1
   },
   "link_labels": {
-    "https://threadmesh-factory.pages.dev/threadmesh_factory.network.json": "Gazipur StitchWorks (Factory Peer)",
-    "https://threadmesh-mill.vercel.app/threadmesh_mill.network.json": "Narayanganj Loom & Dye (Mill Peer)",
-    "https://threadmesh-compliance.pages.dev/threadmesh_compliance.network.json": "EU DPP Compliance Oracle"
+    "https://threadmesh-factory.pages.dev/threadmesh_factory": "Gazipur StitchWorks (Factory Peer)",
+    "https://threadmesh-mill.vercel.app/threadmesh_mill": "Narayanganj Loom & Dye (Mill Peer)",
+    "https://threadmesh-compliance.pages.dev/threadmesh_compliance": "EU DPP Compliance Oracle"
   },
   "commondefs": {
     "replacement_strings": {
@@ -48,9 +48,9 @@
         "website_get_sourcing_state",
         "website_run_scenario_evaluation",
         "website_inspect_sly_data_boundary",
-        "https://threadmesh-factory.pages.dev/threadmesh_factory.network.json",
-        "https://threadmesh-mill.vercel.app/threadmesh_mill.network.json",
-        "https://threadmesh-compliance.pages.dev/threadmesh_compliance.network.json"
+        "https://threadmesh-factory.pages.dev/threadmesh_factory",
+        "https://threadmesh-mill.vercel.app/threadmesh_mill",
+        "https://threadmesh-compliance.pages.dev/threadmesh_compliance"
       ]
     },
     {

@@ -1,0 +1,8 @@
+{
+  "can_meet_moq": true,
+  "available_line_days": 28,
+  "earliest_ship_days": 33,
+  "indicative_fob_band_usd": { "min": 4.8, "max": 5.4 },
+  "cert_ids": ["ACCORD-SYNTH-2027", "WRAP-SYNTH-GOLD"],
+  "synthetic_badge": "SYNTHETIC_ILLUSTRATIVE_DATA"
+}

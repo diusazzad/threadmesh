@@ -1,0 +1,8 @@
+{
+  "fabric_in_stock": true,
+  "dye_lot_days": 14,
+  "etp_status": "active",
+  "oeko_tex_valid": true,
+  "indicative_meter_band_usd": { "min": 2.1, "max": 2.4 },
+  "synthetic_badge": "SYNTHETIC_ILLUSTRATIVE_DATA"
+}
