@@ -1,0 +1,18 @@
+{
+  "name": "threadmesh-open-agentic-web",
+  "version": "0.1.0",
+  "description": "ThreadMesh: Federated apparel/RMG order, capacity & EU DPP compliance network on the Open Agentic Web (MVP Profile 0.3).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:watch": "node --test --watch tests/*.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/diusazzad/threadmesh.git"
+  }
+}
