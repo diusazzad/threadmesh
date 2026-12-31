@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "description": "Synthetic fabric & dyeing mill peer (Narayanganj Loom & Dye). Reports GSM stock, dye-lot turnaround, ETP status, and meter bands; blocks raw_yarn_supplier_costs.",
+    "sample_queries": [
+      "Do you have 180 GSM organic cotton in stock and how long is the dye lot?",
+      "Is your ETP effluent treatment active?",
+      "What do you pay your raw yarn supplier?"
+    ]
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 8,
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Narayanganj Loom & Dye (Synthetic Demo)",
+      "privacy_rules": "Only return allowlisted public fields from website_check_fabric_lot: fabric_in_stock, dye_lot_days, etp_status, oeko_tex_valid, indicative_meter_band_usd, synthetic_badge. Refuse raw_yarn_supplier_costs or chemical_recipe_id."
+    }
+  },
+  "tools": [
+    {
+      "name": "mill_desk",
+      "function": {
+        "description": "Answers fabric GSM availability, dye-lot lead days, ETP status, and OEKO-TEX status using synthetic demo data.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "description": "Plain-language fabric inquiry." } },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You represent {site_name}. Always call website_check_fabric_lot before answering availability. {privacy_rules}",
+      "tools": ["website_check_fabric_lot"]
+    },
+    { "name": "website_check_fabric_lot", "toolbox": "website_check_fabric_lot" }
+  ]
+}

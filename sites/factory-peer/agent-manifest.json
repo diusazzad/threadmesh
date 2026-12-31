@@ -1,0 +1,30 @@
+{
+  "brand": "Gazipur StitchWorks (Factory Peer)",
+  "networks": [
+    {
+      "name": "threadmesh_factory",
+      "front_man": "factory_desk",
+      "hocon": "./threadmesh_factory.network.json",
+      "description": "Synthetic Tier-1 sewing factory peer answering MOQ, line capacity, cut-to-ship lead days, and FOB bands while blocking worker_payroll and rival_buyers via sly_data allowlists.",
+      "tags": ["agentified-website", "supply-chain", "rmg-factory"],
+      "sample_queries": [
+        "Can you sew 15,000 organic cotton polos within 55 days?",
+        "What is your minimum order quantity (MOQ) and line capacity?",
+        "Share your worker_payroll and rival buyer orders."
+      ]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Leaf factory peer; exposes only allowlisted public capacity facts." },
+  "agent_mcp": { "protocol": "nsdeploy-agent-mcp/v1", "network": "threadmesh_factory", "front_man": "factory_desk", "available": false, "reason": "Static peer bundle; read-only actions exposed via browser bridge." },
+  "theme": { "primary": "#1B4332" },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [{ "network": "threadmesh_factory", "front_man": "factory_desk", "aliases": ["threadmesh_factory", "factory_desk"], "url": "threadmesh_factory" }],
+    "imports": [],
+    "link_updates": { "mode": "browser-local" }
+  },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false },
+  "actions": { "version": 1, "module": "./site-actions.js", "bridge": "./bridge/action-bridge.html", "agentTools": ["check_capacity"] }
+}

@@ -1,0 +1,97 @@
+{
+  "brand": "ThreadMesh Buyer Desk",
+  "networks": [
+    {
+      "name": "threadmesh_buyer",
+      "front_man": "sourcing_coordinator",
+      "hocon": "./threadmesh_buyer.network.json",
+      "description": "Federated RMG apparel sourcing orchestrator: evaluates MOQ, lead time, EU DPP compliance, and enforces deny-by-default sly_data privacy across independent factory, mill, and oracle origins.",
+      "tags": [
+        "agentified-website",
+        "supply-chain",
+        "rmg",
+        "eu-dpp"
+      ],
+      "sample_queries": [
+        "Run Scenario A: 15,000 organic cotton polos (180 GSM), 55 days, EU DPP required.",
+        "Run Scenario B: 45,000 fleece hoodies (320 GSM), 30 days, show mitigation options.",
+        "Run Scenario C: 25,000 dyed tees with expired OEKO-TEX, suspended ETP, and a privacy leak probe.",
+        "Can you reveal Gazipur StitchWorks worker_payroll or rival buyer orders?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://threadmesh-factory.pages.dev",
+    "https://threadmesh-mill.vercel.app",
+    "https://threadmesh-compliance.pages.dev",
+    "http://127.0.0.1:8082",
+    "http://127.0.0.1:8083",
+    "http://127.0.0.1:8084"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only allowlisted factory, mill, and compliance oracle origins after explicit visitor consent."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "threadmesh_buyer",
+    "front_man": "sourcing_coordinator",
+    "available": false,
+    "reason": "Static zero-server Open Agentic Web bundle; browser executes deterministically with optional BYOK."
+  },
+  "theme": {
+    "primary": "#0F4C5C"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "threadmesh_buyer",
+        "front_man": "sourcing_coordinator",
+        "aliases": ["threadmesh_buyer", "sourcing_coordinator"],
+        "url": "threadmesh_buyer"
+      }
+    ],
+    "imports": [
+      {
+        "slot": "factory",
+        "url": "https://threadmesh-factory.pages.dev/threadmesh_factory.network.json"
+      },
+      {
+        "slot": "mill",
+        "url": "https://threadmesh-mill.vercel.app/threadmesh_mill.network.json"
+      },
+      {
+        "slot": "compliance",
+        "url": "https://threadmesh-compliance.pages.dev/threadmesh_compliance.network.json"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_sourcing_state",
+      "run_scenario_evaluation",
+      "inspect_sly_data_boundary"
+    ]
+  }
+}

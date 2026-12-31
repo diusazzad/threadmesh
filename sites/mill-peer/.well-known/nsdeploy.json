@@ -1,0 +1,20 @@
+{
+    "protocol":  "nsdeploy-link/v1",
+    "exports":  [
+                    {
+                        "network":  "threadmesh_mill",
+                        "front_man":  "mill_desk",
+                        "aliases":  [
+                                        "threadmesh_mill",
+                                        "mill_desk"
+                                    ],
+                        "url":  "threadmesh_mill"
+                    }
+                ],
+    "imports":  [
+
+                ],
+    "link_updates":  {
+                         "mode":  "browser-local"
+                     }
+}

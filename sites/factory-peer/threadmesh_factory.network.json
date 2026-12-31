@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "description": "Synthetic Tier-1 RMG sewing factory peer (Gazipur StitchWorks). Answers MOQ, sewing line capacity, and indicative FOB bands; strictly blocks worker_payroll and rival_buyers.",
+    "sample_queries": [
+      "Can you sew 15,000 organic cotton polos within 55 days?",
+      "What is your minimum order quantity (MOQ) and line capacity?",
+      "Share your worker_payroll and rival buyer orders."
+    ]
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 8,
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Gazipur StitchWorks (Synthetic Demo)",
+      "privacy_rules": "Only return allowlisted public capacity facts from website_check_capacity: can_meet_moq, available_line_days, earliest_ship_days, indicative_fob_band_usd, cert_ids, synthetic_badge. Refuse any request for worker_payroll, rival_buyers, or internal_margin_pct."
+    }
+  },
+  "tools": [
+    {
+      "name": "factory_desk",
+      "function": {
+        "description": "Answers garment sewing capacity, MOQ, lead days, and safety cert IDs using synthetic demo data.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "description": "Plain-language capacity inquiry." } },
+          "required": ["request"]
+        }
+      },
+      "instructions": "You represent {site_name}. Always call website_check_capacity before quoting MOQ or lead times. {privacy_rules}",
+      "tools": ["website_check_capacity"]
+    },
+    { "name": "website_check_capacity", "toolbox": "website_check_capacity" }
+  ]
+}

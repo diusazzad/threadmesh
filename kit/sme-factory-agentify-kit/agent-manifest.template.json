@@ -1,0 +1,21 @@
+{
+  "brand": "<YOUR_FACTORY_NAME>",
+  "networks": [
+    {
+      "name": "my_factory",
+      "front_man": "factory_desk",
+      "hocon": "./my_factory.network.json",
+      "description": "Public capacity, MOQ, lead-time, and certification desk for <YOUR_FACTORY_NAME>. Private payroll and rival buyer orders never leave this origin.",
+      "tags": ["agentified-website", "rmg-factory"],
+      "sample_queries": [
+        "What is your minimum order quantity and typical cut-to-ship lead time?",
+        "Which safety and chemical compliance certificates do you hold?"
+      ]
+    }
+  ],
+  "llm_router": { "base_url": "https://api.otari.ai/api/v1", "mock": false, "byok_router": "https://api.otari.ai/api/v1" },
+  "allowed_peers": [],
+  "peer_policy": { "mode": "closed", "deny_origins": [], "note": "Leaf factory peer; exposes only allowlisted public capacity facts." },
+  "theme": { "primary": "#1B4332" },
+  "deployment": { "mode": "static", "self_contained_runtime": true, "browser_mock": false, "direct_byok": true, "direct_mcp_requires_cors": true, "public_mcp_facade": false }
+}

@@ -1,0 +1,20 @@
+{
+    "protocol":  "nsdeploy-link/v1",
+    "exports":  [
+                    {
+                        "network":  "threadmesh_factory",
+                        "front_man":  "factory_desk",
+                        "aliases":  [
+                                        "threadmesh_factory",
+                                        "factory_desk"
+                                    ],
+                        "url":  "threadmesh_factory"
+                    }
+                ],
+    "imports":  [
+
+                ],
+    "link_updates":  {
+                         "mode":  "browser-local"
+                     }
+}

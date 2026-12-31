@@ -1,0 +1,26 @@
+{
+  "metadata": {
+    "description": "Public capacity desk for <YOUR_FACTORY_NAME> (MOQ: <YOUR_MOQ>, Lead Time: <YOUR_DAYS> days, Certifications: <YOUR_CERTS>).",
+    "sample_queries": [
+      "What is your minimum order quantity and typical cut-to-ship lead time?",
+      "Which safety and chemical compliance certificates do you hold?"
+    ]
+  },
+  "llm_config": { "model_name": "alibaba/qwen3.8-flash" },
+  "max_steps": 6,
+  "tools": [
+    {
+      "name": "factory_desk",
+      "function": {
+        "description": "Answers public MOQ, capacity, lead-time, and certification inquiries for <YOUR_FACTORY_NAME>.",
+        "parameters": {
+          "type": "object",
+          "properties": { "request": { "type": "string", "description": "Inquiry in plain language." } },
+          "required": ["request"]
+        }
+      },
+      "instructions": "Answer strictly using public facts: MOQ <YOUR_MOQ>, lead time <YOUR_DAYS> days, certifications <YOUR_CERTS>. Never invent quotes or share private payroll/buyer records.",
+      "tools": []
+    }
+  ]
+}
