@@ -10,7 +10,8 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "test:watch": "node --test --watch tests/*.test.js",
-    "serve": "node scripts/serve_federation.mjs"
+    "serve": "node scripts/serve_federation.mjs",
+    "stage": "node scripts/stage_deploy.mjs"
   },
   "repository": {
     "type": "git",
