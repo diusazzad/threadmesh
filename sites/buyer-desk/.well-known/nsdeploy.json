@@ -8,10 +8,6 @@
       "url": "threadmesh_buyer"
     }
   ],
-  "imports": [
-    { "slot": "factory", "url": "https://threadmesh-factory.pages.dev/threadmesh_factory" },
-    { "slot": "mill", "url": "https://threadmesh-mill.vercel.app/threadmesh_mill" },
-    { "slot": "compliance", "url": "https://threadmesh-compliance.pages.dev/threadmesh_compliance" }
-  ],
+  "imports": [],
   "link_updates": { "mode": "browser-local" }
 }
